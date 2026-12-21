@@ -1,0 +1,1364 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.94in,bottom=0.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,newtxmath,microtype,booktabs,xcolor,titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{accent}{HTML}{006B6F}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\color{accent}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\renewcommand{\theequation}{\arabic{equation}}
+\pagestyle{empty}
+\begin{document}
+\newcommand{\bbC}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\HS}{\mathfrak S_2}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\noindent{\sffamily\bfseries\color{accent} MATHEMATICAL OPTICS \quad / \quad PC-1963}\par
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries Polarization landscapes for\\ outgoing Maxwell fields\par}
+{\large Bounds across discontinuous grains and a real-frequency test for a narrow resonance\par}
+\vspace{4pt}
+\textbf{Abstract.}
+A prescribed real frequency band and a linewidth cutoff specify which fields to predict.
+We construct a positive tensor density from the permittivity of an open dielectric sample.
+Its integrals bound the electric energy in arbitrary measurable barriers for every outgoing resonance in the window.
+The density remains integrable across grain boundaries. The slab may be periodic laterally, with exact outgoing diffraction orders, or finite in vacuum.
+A second test uses a real-frequency forced field to bound both bright and dark regions and can prove that the window contains a mode.
+We prove confinement in continuous slabs of separate finite grains.
+In a periodic stack at index three with extremely narrow horizontal cuts, one real-frequency profile certifies a resonance of quality factor above a million.
+Two defect layers each contain over $39.2\%$ of the energy. The central region contains less than $0.7\%$.
+Over $79.2\%$ lies in components odd under inversion about the centers of two grains. We also bound an error in representing either grain's polarization source by a centered electric dipole.
+For a different 18-grain slab we certify a simple resonance of a specified vector discretization.
+Two bright columns each contain over $24.2\%$ of the energy. The intervening equal column contains less than $2.4\%$.
+Three real frequencies suffice for this certificate.
+
+\section{What is predicted}
+Use time dependence $e^{-i\omega t}$, $k=\omega/c$, relative permeability one and
+\[
+  \eps=1+\chi,\qquad 0\le\chi\le M<\infty .
+\]
+Here $\chi$ is a measurable scalar supported in a bounded observation box $\Omega$ or in one horizontally periodic slab cell.
+It may jump at the outer faces. Include voids between grains in $\Omega$.
+In the periodic case fix a real horizontal Bloch vector and take the full torus in each horizontal slice.
+The exterior above and below is vacuum. A larger observation region can always be chosen before construction.
+Measure electric energy there, setting
+\[
+  \|E\|_H^2=\int_\Omega\eps |E|^2=1,\qquad H=I+\chi.
+\]
+We make no square integrability assumption at spatial infinity for a complex outgoing wave.
+A solution of interest satisfies, in distributions across every interface,
+\[
+  \curl\curl E=k^2\eps E,\qquad \nabla\cdot(\eps E)=0.
+\]
+Use $k\ne0$ on the outgoing continuation from the upper half-plane through the target band.
+Avoid diffraction thresholds. Long lifetime means small $-\Ima k\ge0$ relative to $\Rea k>0$.
+A window can be a union of disks covering a rectangle of such frequencies.
+
+For any measurable $0\le C(x)\le I$ the measured fraction is
+\[
+  m_C(E)=\int_\Omega \eps E^* C E .
+\]
+This includes the total intensity on a set, the intensity behind a polarization analyzer there and spatially varying polarization frames.
+A local incoherent average is a set integral divided by its volume.
+A coherent average is a bounded linear functional of $\eps^{1/2}E$.
+We give bounds for both. A low predicted set with small integrated bound is a barrier.
+Connected components of the complement, or components on a specified voxel grid, are candidate basins.
+This convention allows a mode to occupy several basins, and allows some high regions to remain dark.
+
+\textbf{Context.}
+Grynko and F\"orstner [1] report long-lived domains in dense three-dimensional slabs and ask for a vector landscape.
+Dal Negro and Sundar [2] construct positive landscapes for a coupled electric-dipole matrix.
+The earlier answer [3] to PC-1963 applies a Hermitized residual inequality to Maxwell fields and tests finite examples.
+A continuum issue arises when an outgoing field at $k$ is tested against a boundary operator at a different real $k_0$.
+A nonzero boundary mismatch in the weak equation is generally a surface distribution. Treating it as a volume $L^2$ residual is unjustified.
+Moreover, a bounded positive inverse on $L^2$ need not have a finite local trace.
+We use a bounded volume equation for the actual radiation condition and a compact factor on each side of the inverse.
+The predictions require neither a fitted quasinormal frequency nor its eigenfield.
+
+\section{The outgoing volume equation}
+Write $X=L^2(\Omega;\bbC^3)$ with its unweighted inner product, linear in its second slot.
+Identify $\chi,H$ with multiplication operators. Let $D(k)$ map a volume polarization $p$ to the restriction of
+\[
+   (k^2I+\nabla\nabla\cdot)\,G_k p ,
+\]
+where $G_k$ is the outgoing scalar inverse of $-\Delta-k^2$, componentwise, with the source extended by zero.
+Let $P$ be the compression of the orthogonal longitudinal Fourier projection $P_\xi=\xi\xi^t/|\xi|^2$ in the surrounding space.
+For a periodic slab the frequencies are $\xi=(q,\zeta)$, with $q$ ranging over the shifted reciprocal lattice and $\zeta\in\R$.
+Set
+\[
+   K(k)=D(k)+P,\quad A=I+P\chi,\quad
+   B(k)=I-D(k)\chi=A-K(k)\chi .
+\]
+
+\begin{lemma}
+$0\le P\le I$. The operator $K$ is holomorphic with values in the Hilbert--Schmidt class $\HS$.
+For a finite sample it is entire. For the slab the assertion holds on each threshold-free outgoing chart, including a removable zero on the low-frequency sheet.
+The inverse of $A$ exists and has norm at most $1+M$.
+\end{lemma}
+
+\textit{Proof.}
+For a finite sample $G_k$ has kernel $g_k(r)=e^{ikr}/(4\pi r)$.
+The static Hessian of $g_0$, including its distributional contact term, gives $-P$ by Fourier transformation.
+The remaining kernel is
+\[
+   k^2 g_k I+\nabla\nabla^t(g_k-g_0).
+\]
+The constant term of $g_k-g_0$ disappears on differentiation. All remaining terms and each fixed $k$-derivative are $O(1/r)$ on a bounded box, locally uniformly in $k$.
+No contact term survives because the first derivatives of the difference are bounded at zero.
+The square of this kernel is locally integrable in three dimensions.
+
+For the periodic slab let $t$ be the vertical difference. In horizontal complex Fourier coefficients the scalar kernel and dyadic blocks are
+\begin{align*}
+   g_q(t)&=\frac{i}{2\beta_q}e^{i\beta_q|t|},\qquad
+   \beta_q=(k^2-|q|^2)^{1/2},\\
+   D_{tt}&=(k^2 I_2-qq^t)g_q,\qquad
+   D_{tz}=i q\,\partial_t g_q,\qquad D_{zt}=i q^t\partial_t g_q,\\
+   D_{zz}&=|q|^2g_q-\delta_0 .
+\end{align*}
+The subscript $t$ in a block denotes the two tangential components.
+Take $\beta_q$ positive for propagating orders and positive imaginary for evanescent orders on the positive real axis, then continue.
+For $q=0$ the tangential kernel is $ik e^{ik|t|}I_2/2$, the mixed terms vanish and $D_{zz}=-I$.
+For any finite set of orders the contact term cancels in $K=D(k)-D(0)$, where $D(0)$ uses the static branches.
+
+For all sufficiently large $|q|$ the full vertical Fourier multiplier before compression is
+\[
+  D(k)=-P_\xi+\frac{k^2}{|\xi|^2-k^2}(I-P_\xi).
+\]
+Thus the squared Hilbert--Schmidt norm of each compressed $K_q$ is bounded by a constant times the cell height and
+$\int_\R (|q|^2+\zeta^2)^{-2}\dd\zeta=O(|q|^{-3})$ by Plancherel.
+The sum converges in two horizontal dimensions, locally uniformly on the continued chart.
+Finally
+\[
+ A^{-1}=I-P\sqrt\chi\,(I+\sqrt\chi P\sqrt\chi)^{-1}\sqrt\chi ,
+\]
+which proves the norm bound. \hfill$\square$
+
+\textbf{Equivalence.}
+For a kernel vector of $B(k)$ take the displayed outgoing potential with $p=\chi E$.
+The scalar Green equation gives $(\curl\curl-k^2)D(k)p=k^2p$ before restriction.
+Divergence gives Gauss' law, and the curl is locally square integrable since only first derivatives of $G_kp$ remain.
+Conversely the difference of a solution and this potential is an entire source-free vacuum field outgoing everywhere.
+In a slab, each diffraction order solves a homogeneous one-dimensional equation on the whole line.
+The two outgoing conditions have zero intersection away from thresholds.
+In free space each spherical coefficient regular at the origin is proportional to the regular Bessel solution.
+Its Wronskian with the outgoing Hankel solution is nonzero at $k\ne0$.
+Here outgoing at complex frequency means the analytic outgoing expansion, excluding the incoming branch even when that branch decays.
+
+Consequently the exact equation on the \emph{fixed} space $X$ is
+\begin{equation}\label{eq:T}
+  h=T(k)h,\quad h=H^{1/2}E,\qquad
+  T(k)=H^{1/2}A^{-1} K(k)\chi H^{-1/2}.
+\end{equation}
+This is a holomorphic Hilbert--Schmidt family, with $T(0)=0$ on the static sheet.
+The outgoing charts under consideration are connected to that sheet through the upper half-plane.
+Analytic Fredholm theory gives discrete poles of $(I-T)^{-1}$ with finite-rank principal parts.
+Equivalently one can locally eliminate the orthogonal complement of a finite-dimensional range approximating $T$ to error below one.
+The remaining matrix has analytic entries. The identity theorem along overlapping neighborhoods gives the same conclusion.
+
+\section{A tensor landscape for every pole in a prescribed window}
+Write $k=k_0+w$ for a real center $k_0$ and $|w|\le d$.
+Choose $d<s<R$ inside an analytic chart, and write $T(k_0+w)=\sum_{j\ge0}w^jT_j$.
+The coefficients use real-frequency derivatives of the explicit kernels.
+Take any upper bound $b$ on $\sup_{|w|\le d}\|T(k_0+w)-T_0\|$.
+For example $b=Ld/(R-d)$ works with $L\ge\sup_{|w|=R}\|T(k_0+w)\|$.
+For any $\eta>0$ put
+\[
+ W=I+\eta^{-2}(I-T_0)^*(I-T_0),\quad
+ c_*=\frac{1+b^2/\eta^2}{1-d^2/s^2},\qquad
+ F=c_*\sum_{j\ge0}s^{2j} T_j W^{-1}T_j^* .
+\]
+No real-frequency inverse of $I-T_0$ is required.
+For an orthonormal basis $(e_a)$ of $X$, write
+\[
+ v_{ja}=\sqrt{c_*}\,s^j T_j W^{-1/2}e_a,\qquad
+ \Lambda(x)=\sum_{j,a}v_{ja}(x)v_{ja}(x)^*.
+\]
+The basis only represents the operator. In a computation one can instead contract the factors against selected probes.
+
+\begin{theorem}\label{thm:land}
+$F$ is positive trace class. The matrix density $\Lambda$ is in $L^1$, independent of the basis up to null sets.
+For every normalized outgoing solution in the disk,
+\[
+ hh^*\le F,\qquad h(x)h(x)^*\le\Lambda(x)\quad\text{a.e.},
+ \qquad m_C(E)\le \|C^{1/2}FC^{1/2}\|
+ \le\int_\Omega\tr(C\Lambda).
+\]
+Here $hh^*$ in operator notation denotes $v\mapsto h\langle h,v\rangle$.
+Every bounded probe $J$ satisfies $(Jh)(Jh)^*\le JFJ^*$.
+In particular local coherent vector averages obey a $3\times3$ matrix bound.
+\end{theorem}
+
+\textit{Proof.}
+For $L_2\ge\sup_{|w|=R}\|T(k_0+w)\|_{\HS}$, Cauchy's formula gives $\|T_j\|_{\HS}\le L_2 R^{-j}$.
+Thus the trace of the terms $j>N$ is bounded by
+\[
+ c_*L_2^2\,\frac{(s/R)^{2N+2}}{1-(s/R)^2}.
+\]
+Tonelli's theorem gives the density, and integration against arbitrary matrix multipliers identifies it independently of the chosen basis.
+By \eqref{eq:T}, $\|W^{1/2}h\|^2\le1+b^2/\eta^2$.
+Use $h=\sum w^j T_j W^{-1/2} W^{1/2} h$ and apply Cauchy--Schwarz after pairing with any $v\in X$.
+The sum of the squared scalar weights $(|w|/s)^{2j}$ is at most $(1-d^2/s^2)^{-1}$.
+This proves the operator inequality.
+Compress it with $C^{1/2}$ and use the operator norm and trace.
+Testing on arbitrary measurable subsets and a countable dense set of constant polarization vectors gives the pointwise matrix inequality. \hfill$\square$
+
+\textbf{Use across a band.}
+For a prescribed analyzer, take the pointwise maximum of its predicted intensity over a finite cover by such disks.
+For total intensity use the maximum of traces. The sum of the matrices is a valid joint bound if every polarization must be covered.
+A sharper integrated bound is the maximum over disks \emph{after} integration, since a single field belongs to at least one disk.
+For a measurable barrier $D$ with this last bound at most $\alpha$, at least $1-\alpha$ of the energy lies in its complement.
+The eigenvectors of the tensor identify weak polarization directions, including in a spatially varying frame.
+There is no assumption of continuity of the normal electric field across interfaces.
+
+\textbf{Spatial resolution.}
+Local averages are meaningful for every measurable dielectric in the stated class.
+Within a ball $B_r(x)$ of constant index $n$, one may also bound the actual point value.
+Each component solves $\Delta E_i+(nk)^2 E_i=0$ there.
+Spherical averaging gives
+\[
+ \fint_{B_r(x)}h=\frac{3(\sin t-t\cos t)}{t^3}\,h(x),\qquad t=nkr .
+\]
+This follows by solving the radial mean equation regular at zero and integrating in radius.
+Choose $r$ small enough to bound the absolute multiplier below throughout the window, then use the coherent probe inequality.
+No choice of one-sided trace at a material jump enters the construction.
+
+\textbf{Scalar comparison.}
+In a translation-invariant reduction with electric field along the invariant axis, $\partial_\parallel=0$ kills the longitudinal correction on that component.
+The sole remaining kernel is $k^2G_k$ of the scalar transverse problem.
+All tensor formulas then give their scalar operator versions in the same normalization.
+For comparison, in a closed positive scalar problem $Lu=\lambda u$ with positivity-preserving Green kernel $G$, the basic row estimate on $u=\lambda L^{-1}u$ gives
+\[
+ |u(x)|\le |\lambda|\|u\|_\infty (L^{-1}1)(x),\qquad
+ |u(x)|^2\le |\lambda|^2\|u\|_2^2\int |G(x,y)|^2\dd y .
+\]
+The first is the Filoche--Mayboroda landscape [4].
+The second is precisely the unfiltered one-term Gram landscape applied to the frozen map $\lambda L^{-1}$, wherever those rows are square integrable.
+In the formula for $F$ this is the $d=0$, $b=0$, $\eta\to\infty$, $s\downarrow0$ case.
+It explains the change from a positive scalar majorant to a squared row norm for oscillatory vector kernels.
+
+\section{Predicting bright regions as well as barriers}
+The bound of Theorem~\ref{thm:land} makes no assertion that a mode exists.
+Here is a complementary real-frequency test for a narrow feature.
+The same proof applies to the exact continuum operator and to a specified finite compression.
+If symmetries reduce all operators, one may work within any one invariant sector.
+
+At a regular real center $k_0$ let $R_0=B(k_0)^{-1}$.
+Select any template $u$ with $\|u\|_H=1$ without solving for a resonance.
+For instance drive at $k_0$ with a specified source $f$, then normalize $R_0 f$ or $R_0R_0^*H R_0 f$.
+Put
+\[
+ \ell=u^*H R_0,\quad V=R_0-u\ell,\quad
+ X(w)=[D(k_0+w)-D(k_0)]\chi .
+\]
+Take a linear approximation $wY$ and rigorous bounds on the entire disk
+\[
+ \sup_{|w|\le d}\|X(w)-wY\|_{H\to X}\le\tau,\quad
+ \sup_{|w|\le d}\|VX(w)\|_{H\to H}\le\rho<1 .
+\]
+Here $X$ as a space denotes unweighted $L^2$, and the subscript $H$ denotes its energy norm.
+One can take $\rho=d\|VY\|_{H\to H}+\tau\|V\|_{X\to H}$.
+
+\begin{theorem}\label{thm:forced}
+Every normalized outgoing field in the disk satisfies
+\[
+ \|(I-uu^*H)E\|_H\le\rho,\qquad |m_C(E)-m_C(u)|\le\rho .
+\]
+The same error holds for any positive contraction on the energy space.
+Set
+\[
+ a=\ell Yu,\qquad
+ e=\tau\|\ell\|_{X^*}+
+ (d\|\ell Y\|_{H^*}+\tau\|\ell\|_{X^*})\frac{\rho}{1-\rho}.
+\]
+If $|a|d>1+e$, the disk contains exactly one simple resonance, satisfying
+\[
+    |k-k_0-1/a|\le e/|a|.
+\]
+If instead $|a|d+e<1$, the disk contains none.
+\end{theorem}
+
+\textit{Proof.}
+The equation $E=R_0 X(w) E$ proves the first inequality.
+On the energy space the difference of the orthogonal rank-one projectors for $E$ and $u$ has nonzero eigenvalues, if any,
+$\pm\sqrt{1-|\langle E,u\rangle_H|^2}$.
+Its trace pairing with a positive contraction therefore has modulus at most $\rho$.
+For the count, factor
+\[
+ I-R_0X(w)=(I-VX(w))\left[I-(I-VX(w))^{-1}u\ell X(w)\right].
+\]
+The first factor is invertible. The second has scalar determinant on its nontrivial rank-one part
+\[
+   g(w)=1-\ell X(w)(I-VX(w))^{-1}u .
+\]
+It is invertible exactly when $g(w)\ne0$. Its explicit rank-one inverse has denominator $g(w)$.
+At a zero the numerator of the pole term is nonzero since its trace is one.
+The Neumann estimate gives $|g(w)-(1-aw)|\le e$.
+Rouch\'e's theorem comparing with $1-aw$ proves the first count, and comparing with $1$ proves the second.
+The localization of the zero follows by substituting it in the error inequality. \hfill$\square$
+
+\textbf{Three real frequencies.}
+If $\|D(k_0+w)\|\le L_D$ on $|w|=R>d$, choose a real $0<t<R$ and
+\[
+ Y=\frac{D(k_0+t)-D(k_0-t)}{2t}\chi,\qquad
+ \tau= M L_D \left(\frac{q^2}{1-q}+\frac{q p^2}{1-p^2}\right),
+ \quad q=d/R,\quad p=t/R.
+\]
+The first term sums the Taylor tail of order two and higher.
+The second bounds the error in the centered slope by the odd terms of order three and higher, times $d$.
+The inequality $\|E\|\le\|E\|_H$ permits these unweighted estimates.
+For a finite matrix one can bound $\|V\|_{X\to H}$ by $(\tr V^*HV)^{1/2}$, and likewise for $VY$.
+In the continuum $V$ need not be Hilbert--Schmidt. Use its bounded operator norm there.
+Only differences of $D$ occur in the compact frequency-dependent factors.
+
+\textbf{Interpreting the template.}
+The predicted density in this test is $\eps u u^*$ pointwise.
+The error $\rho$ applies to the integral over \emph{any} choice of voxels, even when chosen after seeing this density.
+For normalized distributions the total variation distance, in the supremum-over-sets convention, is at most $\rho$.
+The same statement holds after a fixed polarization measurement with all outcomes retained.
+Thus a partition into bright and dim regions can be tested before computing a pole.
+
+\section{Convergence and limits of discretization}
+Let $\Pi_j$ be finite-dimensional orthogonal projections tending strongly to $I$.
+For the periodic tests below they are Fourier cutoffs horizontally and panel averages vertically.
+In a symmetry sector take the identity and projections on that sector.
+Form
+\[
+  \chi_j=\Pi_j\chi\Pi_j,\quad P_j=\Pi_jP\Pi_j,\quad K_j(k)=\Pi_jK(k)\Pi_j .
+\]
+Use \eqref{eq:T} with these three replacements, with $H_j=I+\chi_j$ and $A_j=I+P_j\chi_j$.
+In particular the polarization is projected after multiplication. This fixes the precise discretization.
+
+\begin{theorem}\label{thm:limit}
+$T^{(j)}\to T$ in $\HS$, locally uniformly in the frequency chart.
+Compact pole-free sets eventually contain no discrete pole, and isolated poles are approximated with their total algebraic multiplicity.
+For fixed parameters of Theorem~\ref{thm:land} and a common $b$, the physical landscape densities converge in $L^1$.
+The same conclusions hold for the continuum with uniformly bounded nonnegative contrasts converging almost everywhere.
+\end{theorem}
+
+\textit{Proof.}
+Extend compressed material and projection operators by zero off their trial spaces.
+They and their adjoints converge strongly with uniform bounds.
+The formula of Lemma 1 applies also when $0\le P_j\le I$.
+It gives a uniform inverse bound, and the inverse identity gives strong convergence of $A_j^{-1}$ and its adjoint.
+Polynomial approximation gives the corresponding assertions for $H_j^{\pm1/2}$.
+Multiplication of a Hilbert--Schmidt operator on the left by strongly converging bounded operators preserves convergence in $\HS$.
+The assertion for right multiplication uses the adjoints.
+Approximate by finite-rank operators to see both statements.
+Compactness of the frequency image on each compact set gives uniformity.
+These facts prove the assertion for $T^{(j)}$.
+In the variable-material case use dominated convergence in place of the projection argument.
+
+On a compact pole-free set the inverse for $I-T$ is uniformly bounded, so the Neumann criterion suffices.
+Near an isolated pole choose a fixed finite-rank projection $J$ with $\|(I-J)T(k)\|<1/2$ on a small closed disk.
+The complementary block stays invertible also for all sufficiently large $j$.
+The finite Schur complements converge uniformly. Apply Rouch\'e to their determinants on the boundary.
+This counts poles with their analytic pencil multiplicity, including multiple roots.
+Cauchy's formula gives convergence of the Taylor coefficients in $\HS$ and a common geometric tail.
+Thus $F^{(j)}\to F$ in trace norm by the product inequality for Hilbert--Schmidt operators.
+
+On trial vectors the energy coordinates use $H_j^{1/2}$, whereas spatial measurements use the actual $H^{1/2}$.
+The exact embedding is
+\[
+ U_j=H^{1/2}\Pi_j H_j^{-1/2}\Pi_j,\qquad U_j^*U_j=\Pi_j.
+\]
+It converges strongly to $I$. Thus $U_j F^{(j)} U_j^*\to F$ in trace norm.
+The diagonal densities converge in $L^1$ by duality against all matrix multiplication operators of norm at most one.
+For changing physical materials use each material's own energy coordinates directly. \hfill$\square$
+
+The theorem provides no error rate for a particular pole on a coarse grid.
+A small error in the real part of a pole can exceed many linewidths.
+We give an example of this distinction in the finite tests.
+
+\section{A continuum test with equal layers at 44 percent limiting filling}
+Here the barrier passes through grains of the same size and material as the bright layers.
+This is a deterministic confinement test. No randomness or mobility edge is assumed.
+
+Take $[-1,1]^2\times[-1,1]$, periodic at zero horizontal Bloch vector.
+Reflections act on both position and electric vector.
+Use the sector with reflection eigenvalues $(+,-,-)$.
+Let $G$ be the union of three full horizontal layers,
+\[
+  |z|\le t,\qquad b\le |z|\le1,\qquad
+  t=\frac{11}{75},\quad b=\frac{53}{75}.
+\]
+All three layers have thickness $2t=1-b$.
+Divide each into a $3\times3$ array of congruent boxes.
+Shrink each about its center by the factor $1-\sigma$ in every dimension.
+The resulting 27 grains have index $N$, with vacuum everywhere else.
+The filling fraction is $0.44(1-\sigma)^3$.
+
+On $G$ let $\phi$ be the normalized first odd eigenfunction of the kernel $-|z-z'|/2$, with constant normalized horizontal factor and $y$ polarization.
+Its eigenvalue is denoted by $\alpha^{-2}$.
+In inner products involving $z$ and $\phi$, use the vertical odd functions alone, normalized on both halves.
+Set $c=\alpha^4|\langle z,\phi\rangle|^2/4$.
+
+\begin{theorem}\label{thm:continuum}
+For all sufficiently large $N$ and $0<\sigma\le N^{-4}$, the sector has exactly one simple pole in
+\[
+ |k-\alpha/N|\le 2c/N^2,\qquad k=\alpha/N-i c/N^2+O(N^{-3}).
+\]
+Its normalized electric energy in the central layer is less than $1\%$.
+Each outer layer contains more than $49\%$.
+The $y$ polarization fraction tends to one.
+A single real-frequency template on $G$, extended by zero for prediction outside $G$, gives these distributions to $O(N^{-1})$ in total variation.
+\end{theorem}
+
+We prove the result in three steps. All constants below are uniform in the stated shrinkage range.
+The argument also gives a useful quantitative result for nearly space-filling packs.
+
+\subsection{The complete layers at the probe}
+Use the volume equation restricted to $G$.
+This is equivalent to the full equation by extension of the polarization by zero, followed by the outgoing potential.
+Write $m=N^2-1$, $k_0=\alpha/N$,
+\[
+  B=I-mD(k_0),\qquad R=B^{-1}
+\]
+for the complete layers, with $D$ compressed to $G$ for now.
+Suppress the horizontal normalization on order zero.
+The sole component there is odd and $y$-polarized.
+On the positive half $[0,t]\cup[b,1]$ the odd reduction of $-|z-z'|/2$ is $\min(z,z')$.
+This strictly positive kernel has a simple positive top eigenfunction.
+Indeed taking absolute values increases the Rayleigh quotient strictly for real functions changing sign.
+Two independent maximizing eigenfunctions would allow an orthogonal, sign-changing one.
+
+Write $L$ for this operator on the odd space.
+Its eigenfunction, scaled to have slope one at zero, is $\sin(\alpha z)/\alpha$ on $[0,t]$.
+Extend it linearly through the gap, and match to a multiple of $\cos(\alpha(1-z))$ on $[b,1]$.
+These equations follow by differentiating the integral with kernel $\min(z,z')$. Conversely they recover it by the zero value at zero and zero slope at one.
+Matching value and slope gives
+\[
+  [\tan(\alpha t)+\alpha(b-t)]\tan(\alpha(1-b))=1.
+\]
+The first positive root lies below $2.2$, since $2.2^2 b(1-b)>1$ and $\tan x\ge x$ in this range.
+All parts of the eigenfunction are positive on the positive half, so $c>0$.
+Its central fraction is at most
+\[
+ \frac{t^3}{3(1-b)b^2\cos^2(\alpha t)}<0.0082 .
+\]
+Indeed it is bounded by $z$ on the central half-layer and bounded below by $b\cos(\alpha t)$ throughout the outer half-layer.
+
+On the odd order zero the Taylor expansion is
+\[
+ D_0(k)=k^2 L+\frac{ik^3}{2}zz^*+O(k^4).
+\]
+The constant kernel drops out. In the cubic term only $-2zz'$ from $(z-z')^2$ survives.
+The expansion holds for the kernels uniformly on the bounded vertical interval, including derivatives of the analytic remainder with the corresponding powers.
+Consequently
+\[
+ B_0=I-\alpha^2 L-\frac{i\alpha^3}{2N}zz^*+O(N^{-2}).
+\]
+The scalar Schur complement on $\phi$ is $-2ic/(\alpha N)+O(N^{-2})$.
+The complementary inverse is bounded by simplicity and compactness, and the off-diagonal blocks are $O(N^{-1})$.
+Thus
+\[
+ R_0=\frac{i\alpha N}{2c}\phi\phi^*+O(1)
+\]
+on horizontal order zero. Subscripts $0,h$ in this section refer to zero and higher horizontal orders.
+
+On the higher orders $|q|\ge\pi$.
+By the full-line multiplier at the real center, $c_1I\le B_h\le N^2 I$ for some fixed $c_1>0$.
+Indeed $m k_0^2/(\pi^2-k_0^2)\to\alpha^2/\pi^2<1$.
+We also need
+\begin{equation}\label{eq:coercive}
+ \Rea R\ge c_2 N^{-2}I
+\end{equation}
+with a fixed positive $c_2$.
+For order zero the real part of the kernel on the positive half is
+\[
+ k_0\cos(k_0\max(z,z'))\sin(k_0\min(z,z')) .
+\]
+This is nonnegative and bounded by $k_0^2\min(z,z')$.
+Absolute domination gives $\|\Rea D_0(k_0)\|\le N^{-2}$ and $\Rea B_0\ge N^{-2}I$.
+Use $\Rea R_0=R_0^*(\Rea B_0)R_0$ and $\|B_0\|=O(1)$.
+Here $\Rea$ on operators denotes their Hermitian part.
+
+For $|w|\le2c/N^2$ set
+\[
+ Q(w)=R m[D(k_0+w)-D(k_0)].
+\]
+On the zero order the factor after $R$ is $2\alpha N w L+O(N^{-2})$.
+On the higher orders it has norm $O(N^{-1})$ by subtracting the multipliers.
+Therefore on the full sector
+\begin{equation}\label{eq:qrank}
+ Q(w)=\frac{iN^2w}{c}\phi\phi^*+O(N^{-1}).
+\end{equation}
+Also $Rf$ for $f=z e_y$ on $G$ has norm comparable to $N$ and, upon normalization, equals $\phi$ up to phase and $O(N^{-1})$.
+
+\subsection{Removing the gaps between individual grains}
+Let $\Theta$ multiply by the indicator of the part removed from $G$, of volume $v=O(N^{-4})$.
+Put $\chi_g=m(I-\Theta)$ and $S=I-\Theta+\Theta/N$ on $G$, so that $H_g^{1/2}=NS$.
+On $\Theta X$ with the same symmetry restrictions, $J=\Theta R\Theta$ has inverse of norm $O(N^2)$ by \eqref{eq:coercive} applied also to the adjoint.
+Factoring the perturbed pencil gives its inverse at the probe,
+\[
+  R_g=[I-(R-I)J^{-1}\Theta]R.
+\]
+Indeed $I-D(k_0)\chi_g=B[I+(R-I)\Theta]$.
+
+For $t'=J^{-1}y$, $y\in\Theta X$, define $a'=\Rea\langle t',Rt'\rangle$.
+We claim
+\begin{equation}\label{eq:compare}
+ \|S(R-I)t'\|+\|Rt'\|\le C\sqrt{a'},\qquad
+ \sqrt{a'}\le CN\|y\| .
+\end{equation}
+By \eqref{eq:coercive}, $\|t'\|\le CN\sqrt{a'}$.
+Use $a'=\Rea\langle t',y\rangle$ for the second bound and $St'=t'/N$ for the first term.
+On higher orders $\|(Rt')_h\|\le C\sqrt{a'}$ since $B_h\ge c_1 I$ and both parts of the real quadratic form are nonnegative.
+On order zero $R_0-I=R_0mD_0=mD_0R_0$, with $mD_0$ having bounded kernel.
+Thus
+\[
+ \|((R-I)t')_0\|\le CN\sqrt v\|t'\|\le C\sqrt{a'}.
+\]
+This uses the kernel estimate from $L^1(G)$ to $L^2(G)$ on the zero order, including horizontal averaging.
+Since $a'\ge\|t'_0\|^2-C\sqrt{a'}\|t'_0\|$, we get $\|t'_0\|\le C\sqrt{a'}$.
+This proves \eqref{eq:compare}.
+
+The normalized real template on $G$ is proportional to $S R_g f$ in energy coordinates.
+Since $\|Rf\|_\infty=O(N)$ by $R_0-I=mD_0R_0$, \eqref{eq:compare} gives
+$\|S R_g f-Rf\|\le C N^2\sqrt v=O(1)$.
+Hence after normalization the angular error relative to $\phi$ is $O(N^{-1})$.
+
+The exact frequency increment in the perturbed energy coordinates is
+\[
+ Q_g(w)=S[I-(R-I)J^{-1}\Theta]Q(w)(I-\Theta).
+\]
+On order zero $Q_0(w)$ maps $L^2$ to $L^\infty$ with norm $O(1)$.
+Indeed $m[D_0(k_0+w)-D_0(k_0)]$ has kernel $O(N^{-1})$ by the odd expansion, and $R_0-I$ maps $L^2$ to $L^\infty$ with norm $O(N)$.
+Thus the left factors change this term by $O(N\sqrt v)=O(N^{-1})$.
+
+On higher orders write the corresponding output as $R_h g$ with $\|g\|=O(N^{-1})$ for unit input.
+For $y=\Theta R_h g$ the same quadratic form now satisfies
+\[
+ a'=\Rea\langle (Rt')_h,g\rangle\le C\sqrt{a'}\|g\|
+\]
+by self-adjointness of $R_h$.
+So \eqref{eq:compare} bounds the change by $O(N^{-1})$ without needing a pointwise estimate for the higher orders.
+Finally $\|\Theta\phi\|=O(\sqrt v)$, so right multiplication by $I-\Theta$ preserves \eqref{eq:qrank} to its stated accuracy.
+We have proved
+\[
+  Q_g(w)=\frac{iN^2w}{c}\phi\phi^*+O(N^{-1})
+\]
+uniformly throughout the disk.
+
+\subsection{Counting and recovering the field in the vacuum layers}
+Write $u$ for the normalized template in energy coordinates on $G$.
+Then $\|(I-uu^*)Q_g\|=O(N^{-1})$.
+The scalar function from the proof of Theorem~\ref{thm:forced} becomes
+\[
+  1-u^*Q_g[I-(I-uu^*)Q_g]^{-1}u
+  =1-iN^2w/c+O(N^{-1}).
+\]
+On the circle $|1-iN^2w/c|\ge1$.
+Rouch\'e gives the count, and substitution gives the pole location.
+The same projection estimate proves the total variation claim on $G$.
+
+It remains to include the vacuum between the layers in the normalization.
+Scale the pole field so that $\|S E_G\|=1$ and put $x=(I-\Theta)E_G$.
+Then $\|x\|\le1$ and
+\[
+  \Rea\langle x,(I-mD(k))x\rangle=0 .
+\]
+By the pole location and the odd zero-order expansion,
+$\Rea(I-mD_0(k))\ge-CN^{-2}I$.
+Indeed the leading Hermitian part is $I-\alpha^2L$ and the order $N^{-1}$ term is skew-Hermitian.
+On the other orders $\Rea(I-mD_h(k))\ge c_3I+mP_h$ by the full-line multiplier, with $c_3>0$.
+Here $P_h$ denotes the compression of the longitudinal projection on these orders.
+It follows that $m\langle x_h,P_hx_h\rangle\le C/N^2$.
+The full-space longitudinal projection of the zero extension of $x_h$ therefore has norm $O(N^{-2})$.
+In the reconstruction $E=mD(k)x$ outside $G$, the higher-order dynamic part $mK_h$ has bounded norm.
+So does the odd zero-order potential between these bounded layers.
+Thus $\|E\|_{L^2(\Omega\setminus G)}=O(1)$, compared with electric energy $N^2$ on $G$.
+This changes the normalized fractions by only $O(N^{-2})$.
+The limiting central fraction is below $0.0082$, and symmetry divides the remaining limiting mass equally.
+This proves Theorem~\ref{thm:continuum}. \hfill$\square$
+
+\textbf{A second continuous test with an intragrain obstruction.}
+Take $G$ equal to the whole slab and divide it into $3\times3\times2$ boxes before shrinking.
+The proof above applies with $L$ on the complete odd interval, $\alpha=\pi/2$, $\phi(z)=\sin(\alpha z)$ and $c=1$.
+The same estimates give a unique simple pole in the stated sector, now with limiting central fraction on $|z|<1/4$ equal to
+$1/4-\sin(\pi/4)/\pi<0.025$.
+Each region $\pm z>1/2$ has limiting fraction $1/4+1/(2\pi)>0.409$.
+These limits hold for the real template and the true pole.
+
+Inside each grain split the component functions into even and odd parts under inversion of position about that grain's center, retaining a fixed Cartesian frame.
+A centered electric dipole in a homogeneous medium has an even electric field, as follows from its dyadic Green function.
+This parity also holds for its regular electric $l=1$ waves, by taking the regular radial scalar kernel.
+Every field made from even profiles separately inside each grain loses at least the energy of the odd projection in squared fitting error.
+In the two-layer example that fraction tends to
+\[
+ \frac12\left(1-
+ \frac{\int_0^1\sin(\pi z/2)\sin(\pi(1-z)/2)\dd z}
+      {\int_0^1\sin^2(\pi z/2)\dd z}\right)
+ =\frac12-\frac1\pi>0.18 .
+\]
+The inversions have fixed centers and the removed volume tends to zero, so the $L^2$ convergence of the normalized energy coordinates suffices.
+This concerns recovery of intragrain fields. It gives no lower bound on errors in a particular far-field cross section.
+
+\section{A finite-index continuum certificate using scalar moments}
+Here we certify actual finite indices in the two geometries of section 6.
+We count poles in a prescribed disk and predict a spatial profile from the layer geometry.
+All spatial modes remain in the Maxwell equation.
+The computation uses exact polynomial integrals and inequalities for the remaining operators.
+
+\begin{theorem}\label{thm:moment}
+Use the stated sector $(+,-,-)$ and $0<\sigma\le\sigma_{\max}$ in each row below.
+Set
+\[
+ (k_0,d,\eta)=
+ \begin{cases}
+ (2.05/N,\ 2.8/N^2,\ 1.9/N^2)&\text{three layers},\\
+ (1.571/N,\ 1.5/N^2,\ 1/N^2)&\text{two layers}.
+ \end{cases}
+\]
+Each closed disk $|k-k_0|\le d$ contains exactly one simple pole of the sector.
+The table gives strict bounds with the whole-cell electric energy normalized to one.
+For the 27 grains $C$ is the central layer fraction and $O$ the fraction in \emph{each} outer layer.
+For the 18 grains here use $|z|<1/4$ for $C$ and each of $\pm z>1/4$ for $O$.
+$Q$ denotes the quality factor, $Y$ the $y$-polarized fraction, and $V$ the total variation error of the prediction below.
+$I$ denotes the intragrain odd fraction of the total energy.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+grains & $N$ & $\sigma_{\max}$ & $C<$ & $O>$ & $Q>$ & $Y>$ & $V<$ & $I>$\\
+\midrule
+27&3.4&$10^{-4}$&.032&.399&1.28&.847&.259&---\\
+27&5&$10^{-3}$&.070&.401&1.88&.873&.249&---\\
+27&5&$10^{-4}$&.021&.460&2.21&.942&.111&---\\
+27&10&$10^{-5}$&.012&.487&4.95&.986&.038&---\\
+27&25&$10^{-5}$&.021&.483&11&.985&.056&---\\
+27&200&$10^{-8}$&.008&.495&95&.999&.012&---\\
+27&1024&$10^{-10}$&.007&.496&426&.999&.006&---\\
+\midrule
+18&3.4&$10^{-4}$&.068&.463&2.44&.986&.099&.109\\
+18&5&$10^{-3}$&.119&.425&2.91&.951&.169&.079\\
+18&5&$10^{-4}$&.055&.470&3.68&.991&.071&.128\\
+18&10&$10^{-5}$&.038&.480&7.62&.997&.034&.155\\
+18&25&$10^{-5}$&.049&.472&15&.991&.055&.142\\
+18&200&$10^{-8}$&.030&.485&134&.999&.013&.172\\
+18&1024&$10^{-10}$&.027&.486&583&.999&.007&.177\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smaller indices test confinement and polarization. The high-index rows also certify long lifetimes.
+The small cuts make the grains separate. In the three-layer geometry the two broad vacuum gaps remain fixed.
+
+\subsection{A real profile and its moments}
+On the upper half of the complete layers use $U=[0,t]\cup[b,1]$, with $t=b=1/2$ for two layers.
+Put $H_0=|U|$ and $Z=\int_U z^2\dd z$.
+Apply the real operator $L$ with kernel $\min(z,z')$ twice to $z$ and take
+\[
+ u=L^2 z/\|L^2 z\|.
+\]
+This is a piecewise polynomial computed without solving a spectral problem.
+It is positive and increasing since $L$ has these properties on positive inputs.
+Identify it with the odd horizontal zero order, $u(z)e_y/\sqrt8$ on the upper layers, continued by odd reflection and set to zero off $G$.
+Our predicted density in energy coordinates is $u u^*$, using this isometric embedding.
+The profile extends across the cuts. The error bound includes the effect of removing material there.
+
+For $l=\min(z,z')$ and $h=\max(z,z')$, the exact odd kernel is
+\[
+ D_o(k)=k\sin(kl)e^{ikh}=k^2\sum_{j\ge0}(ik)^j A_j,\qquad
+ A_j=\frac{(h+l)^{j+1}-(h-l)^{j+1}}{2(j+1)!}.
+\]
+For $0\le j\le10$ compute
+\[
+ a_j=\langle u,A_j u\rangle,\quad
+ x_j^2=\|A_j u\|^2-a_j^2,\quad
+ y_j^2=\|A_j\|_{\HS}^2-a_j^2-2x_j^2 .
+\]
+These are the scalar, off-diagonal norm and complementary Hilbert--Schmidt norm data in the splitting at $u$.
+After splitting the two integration intervals at $z=z'$, all three squared-norm calculations use rational polynomial integrals.
+For every $j$, $0\le A_j\le 2^j l/(j+1)!$ pointwise by binomial expansion.
+Thus for $|k|\le K$, set
+\begin{align*}
+ \tau&=mH_0 K^2\left[\frac{e^{2K}-1}{2K}-\sum_{j=0}^{10}\frac{(2K)^j}{(j+1)!}\right],\qquad m=N^2-1,\\
+ X_1&=\tau+mK^2\sum_{j=0}^{10}x_j K^j,\qquad
+ Y_1=\tau+mK^2\sum_{j=0}^{10}y_j K^j .
+\end{align*}
+They bound the tail, both off-diagonal blocks and the complementary block respectively for $mD_o$.
+
+\subsection{Compressing directly to the grains}
+Let $M$ be the grain indicator, considered as an orthogonal projection on $G$.
+If $x=ME$, the pencil on $MX$ is the compression of $B=I-mD(k)$.
+Once $x$ is known, reconstruct the full field by $E=mD(k)x$.
+This reduction preserves analytic multiplicity by the triangular form of $I-mD M$ in the splitting by $M$.
+
+Use the direct sum of $\operatorname{span}\{p\}$ and $\mathcal Q=MX\cap u^\perp$, with
+\[
+ p=Mu/\|Mu\|^2=u+r,\quad r\perp u,\qquad
+ f=(2+H_0 u(1)^2)\sigma_{\max},\quad
+ R=\sqrt{f/(1-f)},\quad \beta=\sqrt{m\sigma_{\max}}/(1-f).
+\]
+Here $u(1)$ is in the half-interval normalization.
+Two horizontal cuts remove at most $2\sigma$ in squared norm.
+Vertical cuts have total length $H_0\sigma$ on $U$.
+Hence $\|(I-M)u\|^2\le f$, so $\|r\|\le R$.
+Also $\sqrt m\|P^{1/2}r\|\le\beta$.
+Indeed $Pu=0$, and before applying the $y$ cuts the field is still purely $y$-polarized and independent of $y$, even after zero extension.
+Thus only the last $y$ cut contributes to the full-space longitudinal projection, with input norm at most $\sqrt\sigma$.
+
+Take initially $K=k_0+d$.
+The script verifies $NK<\pi$ and $Y_1<1$.
+On higher orders write $mD_h=-mP_h+W_h$.
+The multiplier bound is $\|W_h\|\le mK^2/(\pi^2-K^2)<1$.
+Consequently the compression $B_{\mathcal Q}$ is invertible throughout the disk by strict real-part coercivity, also for its adjoint.
+Solve uniquely for $q\in\mathcal Q$ so that $B(p+q)$ is orthogonal to $\mathcal Q$.
+All possible kernels are then scalar multiples of $p+q$.
+
+The projection averaging translations through the $3\times3$ horizontal array commutes with the reflection sector, $D$, $M$ and the projection onto $\mathcal Q$.
+It fixes $p$, so uniqueness implies it fixes $q$.
+Thus all nonzero horizontal orders of $p,q,r$ have length at least $3\pi$.
+Use the sharper dynamic bound
+\[
+ d_h=mK^2/(9\pi^2-K^2),\qquad D_*=\max(d_h,Y_1)
+\]
+on these orders.
+Write subscripts $o,h$ for the odd zero order and higher orders. Define
+\[
+ \rho^2=\frac{(X_1+Y_1R)^2}{1-Y_1}+\frac{d_h^2R^2}{1-d_h},\qquad
+ \Delta=\sqrt{\rho^2+\beta^2},\qquad
+ \xi^2=(1-Y_1)\|q_o\|^2+(1-d_h)\|q_h\|^2 .
+\]
+Since $\langle q,p\rangle=0$, the identity term vanishes in $\langle q,Bp\rangle$.
+The dynamic terms in either pairing between $p$ and $q$ are bounded by $\rho\xi$.
+The static term is bounded by $\beta\sqrt m\|P^{1/2}q\|$.
+Taking the real part in $\langle q,Bq\rangle=-\langle q,Bp\rangle$ gives
+\[
+ \xi^2+m\|P^{1/2}q\|^2\le
+ \Delta(\xi^2+m\|P^{1/2}q\|^2)^{1/2}.
+\]
+In particular $|\langle p,Bq\rangle|\le\Delta^2$.
+
+For the exterior field keep the static term together, writing $s=\sqrt m\|P^{1/2}(p+q)\|$.
+Its pairing against $q$ has real part at least $s^2-\beta s$, since $Pu=0$.
+Hence $\xi^2+s^2\le \rho\xi+\beta s$.
+Completing squares and using $r\perp q$ gives
+\[
+ s\le s_*=(\beta+\Delta)/2,\qquad
+ \|r+q\|\le A_*=\left(R^2+\frac{(\rho+\Delta)^2}{4(1-D_*)}\right)^{1/2}.
+\]
+
+\subsection{Counting with one scalar polynomial}
+The exact scalar Schur expression is $g(k)=\langle p,B(p+q)\rangle$.
+The complementary block is invertible, so this expression counts zeros with multiplicity.
+Use the polynomial
+\[
+ b_0(k)=1-mk^2\sum_{j=0}^{10}(ik)^j a_j .
+\]
+The preceding bounds and expansion of $\langle u+r,B(u+r)\rangle$ give
+\[
+ |g(k)-b_0(k)|\le E(K)=\tau+2X_1R+(1+D_*)R^2+\beta^2+\Delta^2.
+\]
+At the chosen $z_0=k_0-i\eta$ divide
+$b_0(k)=b_0(z_0)+(k-z_0)\sum h_j(k-k_0)^j$.
+The script verifies
+\[
+ c_0=|h_0|-\sum_{j\ge1}|h_j|d^j>0,\qquad
+ |b_0(z_0)|+E(K)<(d-\eta)c_0.
+\]
+Rouch\'e gives precisely one simple pole, with $|k-z_0|\le a=(|b_0(z_0)|+E(K))/c_0$.
+Update $K$ to $|z_0|+a$ and recompute this radius twice.
+The smaller values of $K$ only bound the kernel at the enclosed root.
+The denominator $c_0$ remains the original disk bound.
+The quality factor is at least $(k_0-a)/(2(\eta+a))$.
+
+\subsection{Including every vacuum region}
+Keep $x=p+q=u+(r+q)$ so that $\|x\|\ge1$.
+Outside the grains the high-order contribution has norm at most $d_h A_*+\sqrt m\,s_*$, using the full-space projection for the static part.
+For the odd order the kernel of $mD_o$ is bounded by $J\min(z,z')$ where
+$J=mK\sinh(K)e^{\eta+a}$.
+For the two broad gaps its squared kernel integral after removing $J^2$ is bounded by
+\[
+ W_0=\big[(b-t)t^3+(1-b)(b^3-t^3)\big]/3 .
+\]
+For the cuts inside the layers use $\min(z,z')\le z'$ and the removed volume fraction at most $3\sigma_{\max}$.
+Thus the exterior norm relative to $N\|x\|$ is bounded by
+\[
+ L_*=\frac{J\sqrt{W_0+3\sigma_{\max}H_0 Z}+d_h A_*+\sqrt m\,s_*}{N}.
+\]
+Inside the layers alone the same bound $L_i$ uses $W_0=0$.
+For $F=\|\id_{\rm center}u\|^2$ we obtain
+\[
+ C\le C_*=(\sqrt F+A_*)^2+L_i^2,\quad
+ O\ge(1-C_*-L_*^2)/2,\quad
+ Y\ge Y_*=\frac{1}{(1+A_*^2)(1+L_*^2)}.
+\]
+For the two-layer case the subtraction of $L_*^2$ in $O$ is conservative.
+The angle sine between $x$ and $u$ is at most $A_*$.
+Adding the vacuum intensity changes each normalized local probability by at most $L_*^2$ because the two supports are disjoint.
+Thus $V\le A_*+L_*^2$, including after any local polarization measurement with all outcomes retained.
+In the two-layer case the odd projection of $u$ under inversion in each unshrunk tile has squared norm
+$F_o=(1-\int_0^1 u(z)u(1-z)\dd z)/2$, using the upper-half normalization.
+The cuts are invariant under tile inversion, so the odd projection of the zero-extended $x$ is supported in the actual grains.
+We get $I\ge(\sqrt{F_o}-A_*)^2Y_*$ when $\sqrt{F_o}>A_*$.
+The script \texttt{check\_moments.py} verifies all inequalities using exact rationals and 144-bit ball arithmetic. \hfill$\square$
+
+The supplement \texttt{PC1963-finite-index.md} gives a second calculation using a real-frequency forced solution of the cut geometry and estimates for the inverse at the probe.
+That calculation uses the disks of section 6 and different shrinkage ranges.
+For example it certifies $Q>100$, $C<0.0083$ and $O>0.495$ for the 27 grains at $N=200$, $0<\sigma\le10^{-11}$.
+
+
+A second geometric variant, in \texttt{PC1963-transfer.md}, shrinks each grain only horizontally.
+At index $3.4$ and horizontal shrinkage up to $0.004$, it certifies a pole with under $0.94\%$ in the central layer and over $42.5\%$ in each outer layer.
+
+\section{A continuous index-three slab with quality factor above a million}
+Here the localization and narrow linewidth arise from two defects in a reflecting stack.
+The index is modest. The horizontal separations are strictly positive but extremely small.
+The calculation below gives an exact continuum test of the profile, the outgoing condition and an obstruction to modeling the interior by centered electric dipoles.
+
+Put $\ell=\pi/2$. Use a square horizontal period cell of side $\ell$, zero Bloch vector and the reflection sector $(+,-,-)$.
+The observation cell ends at $z=\pm L$, $L=17\ell$.
+In $z>0$ use the following sequence of segments of thickness $\ell$ in order from zero,
+\[
+          (WH)^3 (HW)^5 H .
+\]
+Here $W$ is vacuum and $H$ initially has index three.
+Merge the adjacent $HH$ into one double-thickness grain centered at $z=6\ell$.
+Reflect the stack about zero.
+In each of the resulting 16 high layers shrink the square cross section about its center by the factor $1-\sigma$ in both horizontal directions, filling the rest with vacuum.
+Thus the filling fraction is $(9/17)(1-\sigma)^2$.
+There is one finite grain per high layer in each period cell.
+
+\begin{theorem}\label{thm:stack}
+For every $0<\sigma\le10^{-12}$ the sector has exactly one simple outgoing pole in $|k-1|\le6\cdot10^{-7}$.
+Its quality factor exceeds $10^6$.
+With whole-cell electric energy one, each double-thickness layer contains more than $39.2\%$ and the central region $|z|\le 2\ell$ contains less than $0.7\%$.
+The $y$ polarization contains over $99.99\%$.
+More than $79.2\%$ of the total energy lies in the odd projections inside the two double-thickness grains.
+One real-frequency profile predicts every positive contraction in energy coordinates to error below $0.008$.
+\end{theorem}
+
+\subsection{Real propagation in the complete stack}
+Use the horizontal zero order, a $y$-polarized odd function.
+Identify this order isometrically with its scalar on $[0,L]$ by odd continuation and spatial factor $1/(\ell\sqrt2)$.
+Let $n(z)$ denote the complete stack index before cuts.
+Use the state $(u,u'/k)$ for $u''+k^2n^2 u=0$, initialized as $(0,1)$.
+Across a distance $l$ of index $n$, propagate by
+\[
+ M_n(l,k)=
+ \begin{pmatrix}\cos(nkl)&\sin(nkl)/n\\-n\sin(nkl)&\cos(nkl)\end{pmatrix}.
+\]
+The prediction in energy coordinates is the normalized real profile $n u_1$, where $u_1=u(\cdot,1)$.
+It is sufficient to multiply real matrices and integrate trigonometric polynomials.
+This initial-value profile has a nonzero outgoing boundary mismatch.
+
+Write $F(k)=u'(L,k)/k-iu(L,k)$.
+At $k=1$ each complete segment matrix has zero diagonal and $\sin(n\ell)=s=\pm1$.
+If $(u,p)$ and $(a,b)$ denote the state and its frequency derivative divided by $\ell$, the updates are
+\[
+ (u,p)\mapsto (sp/n,-snu),\qquad
+ (a,b)\mapsto (s(b/n-nu),-sn(a+p)).
+\]
+Starting the second pair at zero gives final pairs $(-1/27,0)$ and $(0,147521/3)$.
+At the start of each segment the state norm is at most $27$, and the derivative norm is below $26000$.
+The real-center updates preserve $up=0$ at every segment boundary. Thus each segment contributes $(\ell/2)(n^2u^2+p^2)$ to the squared energy norm from its initial pair with no cross term. Hence
+\[
+ F(1)=i/27,\qquad F'(1)=B=147521\ell/3,\qquad
+ \|nu_1\|^2=(\ell/2)A,\qquad A=147521/81 .
+\]
+In particular $37<\|nu_1\|<38$.
+
+Set $d=6\cdot10^{-7}$, $K=1+d$, $T=35\ell$, the total optical length.
+Every partial transfer on the upper half has norm bounded throughout the disk by
+\[
+ R=3^9 e^{Td}<19684 .
+\]
+Its Taylor remainder about one after degree one is at most
+$R_2=3^9(e^{Td}-1-Td)<0.000011$.
+Indeed each segment is a rotation conjugated by a diagonal matrix of condition number $n$.
+Its Taylor coefficient norms of degree $j$ are at most $n(nl)^j/j!$.
+Multiplication gives the claimed majorants, since at most nine high segments occur.
+On the first row of the transfer within the current segment the real-center norm is at most one and the derivative norm is at most $3\ell$.
+Consequently throughout the disk
+\[
+ \|u(\cdot,k)-u_1\|\le M_*=\sqrt L[(26000+81\ell)d+R_2]<0.082 .
+\]
+
+\subsection{Exact elimination of the nonscalar orders}
+Here $G$ comprises the entire high layers before cuts, $\Theta$ indicates their removed strips, and $\theta=2\cdot10^{-12}$ bounds the removed horizontal fraction in every layer.
+Write $o$ for the scalar zero order, $h$ for all others.
+Restrict the volume equation to $G$ and put $a=\Theta E$, $x=(I-\Theta)E$.
+Let $y$ be the zero order of $E$ on the entire observation interval.
+Horizontal lengths in $h$ are at least four.
+Set $B_h=I-8D_h(k)$ on $G$, $R_h=B_h^{-1}$, and $\delta=8K^2/(16-K^2)<0.534$.
+Then
+\[
+ \Rea B_h\ge(1-\delta)I,\quad \|R_h\|\le (1-\delta)^{-1},\quad
+ \Rea R_h\ge I/9.
+\]
+For the last estimate the full-line multiplier of $B_h$ is $9$ longitudinally and $1-v$, $|v|\le\delta$, transversely.
+Use $|1-v|^2\le(1+\delta)\Rea(1-v)$, then compress to get $\|B_h w\|^2\le9\Rea\langle w,B_h w\rangle$ and set $w=R_h f$.
+
+The high-order equation is $x_h=-R_h a_h$, while $x_o=y|_G-a_o$.
+Thus $a$ is the unique solution on the holes of
+\[
+ \Theta(a_o+R_h a_h)=\Theta y|_G .
+\]
+The compressed operator and its adjoint have real parts at least $I/9$.
+Writing $a_o=\mathcal A(k)y$ with zero extension across the vacuum gaps gives an analytic correction with
+\[
+ \|a\|\le9\sqrt\theta\|y\|,\qquad
+ \|\mathcal A(k)\|\le9\theta .
+\]
+Indeed the zero-order restriction to the holes has norm at most $\sqrt\theta$, as does its adjoint.
+No evanescent orders have been omitted.
+
+\subsection{One scalar outgoing test}
+The scalar satisfies
+\[
+ y''+k^2 n^2y=8k^2\mathcal A(k)y,\qquad y(0)=0,\qquad y'(L)/k-iy(L)=0.
+\]
+This follows from the zero-order Green equation.
+First fix $y'(0)/k=1$ and postpone the last boundary condition.
+The forward integral operator taking $y$ to its correction from $u(\cdot,k)$ uses the second column of the partial transfer applied to $8k\mathcal A(k)y$.
+Its norm is bounded by
+\[
+ e=8KLR\,9\theta<0.000076,\qquad
+ \|y\|\le Y_*=(38+M_*)/(1-e)<39 .
+\]
+The forward problem therefore has an analytic inverse even though $\mathcal A(k)$ is nonlocal.
+Zero initial data give only the zero field.
+
+Put $F_g(k)=y'(L)/k-iy(L)$.
+On the whole disk, Cauchy--Schwarz on the forward integral and the Taylor bound give
+\[
+ |F_g(k)-i/27-B(k-1)|\le
+ e_F=\sqrt2(R_2+8K\sqrt L\, R\,9\theta Y_*)<0.00081 .
+\]
+In particular $1/27+e_F<Bd$.
+Rouch\'e proves that there is one simple zero, with
+\[
+ |k-1+i/(27B)|\le e_F/B,\qquad
+ \frac{\Rea k}{-2\Ima k}\ge\frac{B-e_F}{2(1/27+e_F)}>10^6.
+\]
+The scalar test is equivalent to the outgoing Maxwell problem.
+The hole equation enforces $\Theta x=0$ and the scalar Green equation recovers the outgoing zero order by uniqueness in vacuum.
+All homogeneous solutions have a single free initial derivative before the boundary test.
+To check simplicity for the volume pencil, add an arbitrary right-hand side $f$ to $E=8Dx$ on $G$.
+Now take $y$ to be the zero order of $8Dx$.
+Then $x_h=R_h(f_h-a_h)$, $x_o=y|_G+f_o-a_o$.
+The hole equation gains $\Theta(f_o+R_h f_h)$ on the right, and the scalar equation gains $-8k^2 f_o$ in addition to $8k^2a_o$.
+All eliminations stay analytic until the single division by $F_g$ to impose the outgoing condition.
+The zero has a nonzero kernel. Thus the inverse has a simple pole of rank one.
+
+\subsection{Testing the predictions}
+On the high orders $\|D_h\|\le1$ also from $G$ to the entire observation cell, by the full-line multiplier.
+Hence $\|E_h\|\le8\|R_h\|\|a\|$.
+Restoring the actual index on the strips changes the ideal weighted profile by at most $2\sqrt\theta\|u_1\|$.
+With the initial derivative fixed as above,
+\[
+ \|\eps^{1/2}E-nu_1\|
+ \le3\left(M_*+eY_*+\frac{72\sqrt\theta\,Y_*}{1-\delta}\right)+76\sqrt\theta
+ <0.28 .
+\]
+Dividing by $\|nu_1\|$ bounds the sine of the angle between the two fields by $0.008$.
+The rank-one estimate of section 4 proves the asserted uniform prediction bound.
+
+The central fraction of the ideal profile is $10/A$.
+The norm of the central restriction of the normalized true field is at most $\sqrt{10/A}+0.008$, whose square is below $0.007$.
+Each double layer has predicted fraction $729/A$.
+The normalized actual fractions therefore exceed $729/A-0.008>0.392$.
+At each merged layer's center the ideal wave has a node and is odd about it.
+Thus its orthogonal odd projection inside those two grains retains at least $(1-\theta)1458/A$.
+The true fraction exceeds this lower bound minus $0.008$.
+The $y$ fraction is at least $1-0.008^2$.
+The scalar calculations are reproduced in \texttt{check\_mirrors.py}. \hfill$\square$
+
+
+\begin{center}
+\includegraphics[width=0.97\linewidth]{mirrors.pdf}
+\end{center}
+{\small\textbf{A prediction at $k=1$.}
+The top trace is the signed, normalized $n u_1$ in full-interval coordinates after horizontal projection.
+Blue shading indicates the high layers. The highlighted central interval is the test barrier.
+Each bar is the exact predicted fraction in one segment of thickness $\ell$.
+The paired orange bars mark the two double-thickness layers. Their centers are nodes of the real template.}
+
+\subsection{A radiation observable that a centered electric dipole misses}
+The same certificate detects a failure in radiation from the individual polarization sources.
+For either double-thickness grain $D$ of actual volume $V$, measure $r=(X,Y,Z)$ from its center.
+Let $v=(\sqrt3/2,0,1/2)$ and define
+\[
+ A_\pm=\frac{3}{8\sqrt V}\int_D \chi E_y(r)e^{\mp ikv\cdot r}\dd r .
+\]
+These are the $y$-analyzed vacuum radiation coefficients in opposite directions from this one grain's actual polarization, with a common scalar removed and the phase origin at its center.
+Indeed expanding the outgoing dyadic Green kernel at large distance gives the transverse projection $I-vv^t$ times the directional Fourier integral, with common prefactor $k^2 e^{ikR}/(4\pi R)$ at distance $R$.
+The same identity holds on analytic continuation. The analyzer is transverse to $v$.
+Every centered point electric dipole, regardless of how its complex moment was chosen, has equal coefficients in these directions.
+
+In the grain $3\chi E_y/8=h_y$ for the normalized energy field $h$.
+Thus $(A_--A_+)/(2i)$ pairs $h_y$ with $\sin(kv\cdot r)/\sqrt V$.
+At $k=1$ the normalized template there is, up to sign,
+$27\sin(3Z)/(\ell\sqrt{2I})$ where $I=\|nu_1\|^2$.
+Since $\int_{-\pi/2}^{\pi/2}\sin(3Z)\sin(Z/2)\dd Z=-2\sqrt2/35$, the predicted modulus is
+\[
+ \frac{27(1-\sigma)}{\sqrt{2\pi I}}\,
+ \operatorname{sinc}\!\left(\frac{\sqrt3\,\pi(1-\sigma)}8\right)
+ \frac{2\sqrt2}{35}>0.02114 ,
+ \qquad \operatorname{sinc} x=\sin(x)/x .
+\]
+Use $\operatorname{sinc} x\ge1-x^2/6$ here.
+After aligning a global phase, the two normalized fields differ by less than
+$\sqrt{2-2\sqrt{1-0.008^2}}<0.00801$ in norm.
+On the grain $|v\cdot r|<1.5$, so the frequency change adds at most $1.5d e^{1.5d}$ in the normalized test function.
+The combined error is below $0.00802$.
+Consequently
+\[
+ \tfrac12|A_--A_+|>0.013 .
+\]
+At least one coefficient must have absolute error above $0.013$ for any centered electric dipole.
+This is an observable of the individual source after the surrounding grains have induced its polarization.
+The full periodic array radiates through allowed diffraction orders. This argument gives no lower bound on the array's total far-field error.
+
+
+\section{Finite test with 18 high-contrast grains}
+We next test the formulas at moderate index, substantial gaps, and lateral index variation.
+This section certifies a specified finite approximation.
+The higher-resolution checks in the next section explain why its narrow pole should not be assigned to the continuum.
+
+Use horizontal periods $3$, $-1<z<1$, zero horizontal Bloch vector, and reflection sector $(+,-,+)$.
+Place $0.82\times0.82\times0.75$ cuboids at
+\[
+ (i,j,\pm0.625),\qquad i,j\in\{-1,0,1\},\qquad
+ [n_{|i|,|j|}]=
+ \begin{pmatrix}3.1&3.4\\5.2&3.2\end{pmatrix}.
+\]
+Their outer faces touch the two vacuum interfaces. The filling fraction is $0.5043$.
+Define column $(i,j)$ as the unit square centered at $(i,j)$ times the entire vertical interval.
+The side columns in the central row are the bright test regions.
+This geometry is periodic across the outer horizontal boundary. The intermediate column tests a local barrier on that row, without asserting global separation on the torus.
+
+\subsection{Projection and outgoing orders}
+Use normalized real horizontal sines and cosines up to order $m$ in each coordinate. The pairs for $E_x,E_y,E_z$ are respectively
+\[
+ (\sin,\sin),\qquad (\cos,\cos),\qquad (\cos,\sin).
+\]
+Omit the zero sine. Each nonconstant factor has amplitude $\sqrt{2/3}$ and the constant has amplitude $1/\sqrt3$.
+Use $n$ equal panels in $0<z<1$ reflected with sign $+,+,-$ respectively.
+Each paired indicator has magnitude $1/\sqrt{2h}$, $h=1/n$.
+The total dimension is $n[m^2+(m+1)^2+m(m+1)]$.
+Take $(m,n)=(4,4)$.
+Project $\chi$ by integrating products of these basis functions over each grain.
+For any trial field its physical electric energy is exactly its quadratic form with $H_j=I+\chi_j$.
+The matrices used are $B_j(k)=I-D_j(k)\chi_j$, as in Theorem~\ref{thm:limit}.
+
+Here are the kernel entries for reproducibility.
+For mode indices $(a,b)$ put $q=(2\pi/3)(a,-b)$.
+These signs are the horizontal divergence coefficients into the common $(\cos,\sin)$ scalar basis.
+Set $s=ik$ at zero order and $s=-\sqrt{|q|^2-k^2}$ otherwise, using the positive real square root at the probe.
+The scalar kernel is $-e^{s|z-z'|}/(2s)$.
+With $w=sh$ its normalized panel integrals at distance $l$ panels are
+\[
+ f_0=-\frac{h}{s}\frac{e^w-1-w}{w^2},\qquad
+ f_l=-\frac{h}{2s}e^{(l-1)w}\left(\frac{e^w-1}{w}\right)^2,\quad l\ge1.
+\]
+These follow by integration over a square, splitting at the diagonal in the first case.
+For panel indices $j,o$ starting at zero on the positive half let $A=f_{|j-o|}$, $C=f_{j+o+1}$ and $\delta=\operatorname{sgn}(j-o)$.
+The four blocks of the panel matrix are
+\[
+ \begin{pmatrix}
+ (k^2I_2-qq^t)(A+C)&q s(-\delta A+C)\\
+ q^t s(\delta A+C)& |q|^2(A-C)-\id_{j=o}
+ \end{pmatrix}.
+\]
+In the mixed terms the derivative of the direct integral yields $s\delta A$, while the mirror integral yields $sC$.
+The contact term in the lower right is essential.
+
+\subsection{Interval result from three real frequencies}
+Take $k_0=1.187028$, $d=6\cdot10^{-5}$, $t=10^{-6}$, $R=0.4$.
+These are test settings selected after exploring numerical responses.
+They specify a fixed disk for which the proof is independent of any fitted pole.
+For $|k-k_0|\le R$ one has $|k|<1.62$.
+The zero-order tangential norm is at most $1.62e^{0.8}<4$ by absolute integration.
+The normal norm is one. For the higher orders use the full vertical Fourier multiplier to bound the norm by
+\[
+ \max\left(1,\frac{1.62^2}{(2\pi/3)^2-1.62^2}\right)<4.
+\]
+Orthogonal compression preserves this bound.
+Use $L_D=4$, $M=5.2^2-1$ and the centered formula of Theorem~\ref{thm:forced}.
+Take $f$ proportional to a constant $y$-polarized source on the slab.
+Normalize $R_0 R_0^* H_j R_0 f$ in the $H_j$ norm.
+All template calculations are at the real center.
+The other two real frequencies enter only in $Y$.
+
+\begin{theorem}\label{thm:finite}
+The 244-dimensional pencil has exactly one simple pole in the specified disk.
+Its quality factor $\Rea k/(-2\Ima k)$ exceeds $17\,500$.
+The central column contains less than $0.024$ of the electric energy.
+Each of the two side columns in the same row contains more than $0.242$, with more than $0.127$ in $x$ and more than $0.112$ in $y$.
+More than $0.359$ of the total energy is in an explicitly tested odd intragrain subspace in the four grains of the side columns.
+\end{theorem}
+
+\textit{Proof with interval arithmetic.}
+The file \texttt{check\_slab.py} uses 144-bit ball arithmetic with the displayed matrices.
+It encloses the following quantities, with rounded bounds shown here:
+\[
+ \rho<0.0032,\qquad e<0.21,\qquad |a|d>1+e.
+\]
+The disk of Theorem~\ref{thm:forced} lies in
+\[
+ |k-(1.187027895737-0.000027335028i)|<0.000005654 .
+\]
+The quality-factor assertion uses the worst numerator and denominator from the enclosed disk.
+For each column integrate first with unit weight and then add $n_{|i|,|j|}^2-1$ times the grain integral.
+The following are enclosures of the template fractions with rounding error less than $0.000001$:
+\[
+\begin{array}{lc}
+\toprule
+\text{measurement}&\text{real-frequency prediction}\\
+\midrule
+(0,0)\text{ total}&0.020569\\
+(1,0)\text{ total}&0.246018\\
+(1,0)\text{ in }x&0.130286\\
+(1,0)\text{ in }y&0.115719\\
+\text{odd intragrain projection}&0.362559\\
+\bottomrule
+\end{array}
+\]
+For the last row use two orthogonal test functions per grain.
+In local coordinates $(X,Y,Z)$ take $e_x\operatorname{sgn}Y$ and $e_y\operatorname{sgn}X$, supported on the grain.
+Both are odd under position inversion.
+For either unnormalized test $p$ the projected energy is $n_{1,0}^2 |\int p^*u|^2/|G_1|$, where $|G_1|$ is one grain volume.
+Reflections make the four contributions equal.
+These are positive contractions on the physical energy space and remain so when restricted to the trial subspace.
+All asserted bounds now follow by adding or subtracting $\rho$ as appropriate. \hfill$\square$
+
+\section{Independent checks and a resolution counterexample}
+The supplementary checks use a second representation of $D$.
+For vector basis functions $a,b$ extended by zero, integrate by parts to obtain
+\[
+ \langle a,D(k)b\rangle=k^2\langle a,G_k b\rangle
+ -\langle\operatorname{div}a,G_k\operatorname{div}b\rangle .
+\]
+Normal panel jumps enter the divergences as signed point masses in the vertical variable, including both outer faces.
+In \texttt{PC1963-independent.py} quadrature on the split scalar integrals and a bordered complex solve give
+\[
+ k\simeq1.187027896152-0.000027335032i,\qquad Q\simeq21712.6 .
+\]
+The five actual modal fractions in the preceding table's order are approximately
+$0.02056942$, $0.24601805$, $0.13028646$, $0.11571879$, $0.36255879$.
+This floating-point check follows the real-frequency prediction.
+
+A separate interval check, \texttt{PC1963-refine.py}, raises the horizontal order from four to five, giving dimension 364.
+The same three real frequencies and the weak form with exact panel integrals give
+\[
+  d\|R_0Y\|_{\mathrm F}+\tau\|R_0\|_{\mathrm F}<0.006974
+\]
+with the Frobenius norm in unweighted coordinates.
+The Neumann criterion now excludes every pole in the old disk.
+Hence the theorem for the 244-dimensional model cannot be carried over even one step in resolution without a new check.
+
+At $(m,n)=(7,8)$, dimension 1352, a real probe at $1.214842$ gives column fractions $0.01875$ and $0.25850$ for the center and one side.
+At $k\simeq1.214841512641-0.000039380432i$ the independent assembly gives a smallest singular value below $10^{-11}$ at the stored precision.
+This is a different test frequency. These observations establish neither convergence to a particular continuum resonance nor equality of branches between resolutions.
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{profiles.pdf}\par
+\end{center}
+{\small\textbf{Real-frequency predictions.}
+The maps integrate the squared template through the entire slab with the dielectric weight.
+White lines mark grain footprints. A common square-root color scale shows the polarization structure and the low central column.
+The top and bottom rows use the two stated real frequencies at their respective cutoffs.
+The integrated fractions use analytic matrix elements, independently of pixel sampling.}
+
+\section{Removing reflection symmetry from the three-layer test}
+The continuum prediction admits symmetry-breaking defects, including arbitrary measurable index reductions of small integrated size.
+This also clarifies how to interpret polarization when a pair of modes may be unresolved.
+
+\begin{theorem}\label{thm:doublet}
+In the three full layers $G$ of section 6 take
+\[
+ \chi=m(1-\theta),\qquad 0\le\theta\le1,\qquad
+ v=\int_G\theta=o(N^{-3}),\qquad
+ \delta_N=N^{-1}+N\sqrt v+N^3v .
+\]
+Put $\chi=0$ elsewhere. Use zero horizontal Bloch vector and all three components, with no reflection restrictions.
+The disk of Theorem~\ref{thm:continuum} contains exactly two poles counted with algebraic multiplicity.
+They obey
+\[
+ k=\alpha/N-ic/N^2+O(\delta_N/N^2).
+\]
+Every normalized pole field in energy coordinates is within $O(\delta_N)$ of the unit sphere of
+$\Phi=\operatorname{span}\{\phi e_x,\phi e_y\}$, extended by zero outside $G$.
+Here $\phi$ denotes the scalar profile with its normalized horizontal constant.
+The two real probes $z e_x,z e_y$ predict this plane to the same accuracy.
+The central and outer layer bounds persist.
+\end{theorem}
+
+\textit{Proof.}
+We detail the changes to section 6.
+Use projections onto zero-order tangential odd, tangential even, normal, and all higher orders, indexed by $o,e,z,h$ respectively.
+In the two odd components the calculation is unchanged.
+In a tangential even component, identified unitarily with the positive half, write $a$ for the constant one.
+Then
+\[
+ D_e(k)=ik aa^*+k^2 L_e+O(k^3),\qquad L_e(z,z')=-\max(z,z').
+\]
+The largest positive eigenvalue of $L_e$ is bounded by $1/2.2^2$.
+Indeed extension by zero bounds its Rayleigh quotient by that on $[0,1]$.
+A positive eigenvalue $r^{-2}$ there gives $-f''=r^2 f$, $f'(0)=0$, $f'(1)=f(1)$.
+Thus $r\tan r=-1$, impossible for $0<r\le2.2<3\pi/4$.
+Since $\alpha<2.2$, this gives $\Rea B_e\ge c_1 I$, $\|B_e\|=O(N)$ and $\|R_e\|=O(1)$.
+Applying $R_e$ to $B_e a=-imk_0\|a\|^2a+O(1)$ yields $\|R_e a\|=O(N^{-1})$.
+The normal block is $B_z=N^2 I$.
+Consequently \eqref{eq:coercive} holds on the full space and
+\[
+ \|(Ru)_j\|^2\le C\Rea\langle u_j,R_j u_j\rangle,\qquad j=e,z,h .
+\]
+The even frequency increment before $R_e$ is $imw aa^*+O(N^{-1})$, so $Q_e=O(N^{-1})$.
+It is bounded from $L^2$ to $L^\infty$ by writing $Q_e=m\Delta D_e+mD_e(k_0)Q_e$ and using the $O(N)$ bound for the latter kernel $mD_e(k_0)$.
+The normal increment vanishes.
+Thus \eqref{eq:qrank} holds with $\phi\phi^*$ replaced by the projection onto $\Phi$, and the tangential zero-order outputs of $Q$ are bounded in $L^\infty$.
+
+Write $U=\sqrt\theta$, $S=\sqrt{1-\theta+\theta/N^2}$ and $W=(1-\theta)S^{-1}$ on $G$.
+Use
+\[
+  J=I-U^2+URU,\qquad R_g=[I-(R-I)U J^{-1}U]R .
+\]
+The real part of $J$ is bounded below by a positive constant times $N^{-2}$.
+Multiplication verifies the inverse formula for $I-mD(k_0)(1-\theta)$.
+For $p=J^{-1}y$ set
+\[
+ A'=\Rea\langle p,y\rangle
+ =\|\sqrt{1-\theta}\,p\|^2+\Rea\langle Up,RUp\rangle.
+\]
+Then $\|p\|\le CN\sqrt{A'}$, $\sqrt{A'}\le CN\|y\|$ and $\|SUp\|\le C\sqrt{A'}$.
+The $e,z,h$ components of $RUp$ are $O(\sqrt{A'})$.
+For the odd part, as in section 6,
+$\|((R-I)Up)_o\|\le CN\sqrt v\|p\|$ by the bounded odd kernel and $\|Up\|_1\le\sqrt v\|p\|$.
+Using $A'\ge\|(Up)_o\|^2-CN^2\sqrt v\sqrt{A'}\|(Up)_o\|$ gives
+\[
+ \|S(R-I)Up\|\le C(1+N^2\sqrt v)\sqrt{A'}.
+\]
+For $y=UR_h g$ with higher-order $g$, self-adjointness again gives $\sqrt{A'}\le C\|g\|$.
+
+The exact increment is $Q_g=S[I-(R-I)UJ^{-1}U]QW$.
+Both $1-S$ and $1-W$ lie between zero and $U$, so the outer weight errors on the leading profiles are $O(\sqrt v)$.
+For the correction use $\|U(Q_o+Q_e)\|\le C\sqrt v$, and the sharper estimate for $R_hg$ with $\|g\|=O(N^{-1})$.
+The total error is bounded by
+\[
+ C\left[N^{-1}+\sqrt v+(1+N^2\sqrt v)(N\sqrt v+N^{-1})\right]
+ \le C'\delta_N .
+\]
+The same estimates applied to the probes give $\|S R_g f-R f\|\le CN\delta_N$ since $\|Rf\|_\infty\le CN$.
+The two responses divided by $N$ are thus close to orthogonal nonzero multiples of the basis of $\Phi$.
+
+The Schur complement of $I-Q_g$ on $\Phi$ is $(1-iN^2w/c)I_2+O(\delta_N)$, with invertible complementary block throughout the disk.
+Rouch\'e on its determinant gives the count.
+At each zero a unit null vector bounds $|1-iN^2w/c|$ by $O(\delta_N)$, and the complementary equation bounds the relative distance to $\Phi$ by $O(\delta_N)$.
+
+Finally set $h=SE|_G$ temporarily of norm one, $r=QWh$, $p=J^{-1}Ur$.
+The estimates above give $\sqrt{A'}\le C(N\sqrt v+N^{-1})$.
+The kernel equation gives
+\[
+ E|_G=r-(R-I)Up,\quad UE|_G=p,\quad
+ x=(1-\theta)E|_G=r-RUp=Wh .
+\]
+In particular $\|x\|\le1$ and $\|x_e\|\le C(N^{-1}+N\sqrt v)$.
+Since $r_h=R_h g$ with $\|g\|\le C/N$ and $B_h\ge c_1 I+mP_h$,
+\[
+ m\langle x_h,P_h x_h\rangle
+ \le 2\langle g,R_hg\rangle+2\langle (Up)_h,R_h(Up)_h\rangle
+ \le C(N^{-2}+N^2v).
+\]
+As in section 6 the external static contribution is at most $C(1+N^2\sqrt v)$ in norm.
+The odd kernel and the higher-order dynamic part after multiplication by $m$ are bounded. The even kernel is $O(N)$ acting on $x_e$.
+The normal contact term vanishes outside $G$.
+Division by the interior energy norm $N$ bounds the missing exterior field by $O(N^{-1}+N\sqrt v)$, completing the proof. \hfill$\square$
+
+For an analyzer $C$ compress it to the two-dimensional predicted plane.
+Its two eigenvalues, enlarged outwards by $O(\delta_N)$, bound the allowed fractions.
+For polarization-independent spatial masks the limiting compression is scalar.
+No assertion of distinct frequencies or selected individual polarization follows from a double count.
+
+\section{Controlling the continuum approximation}
+The supplement \texttt{PC1963-a-posteriori.md} details a convergent calculation for axis-aligned cuboids.
+It does not supply a numerical continuum enclosure for the laterally varying 18-grain case of section 9.
+
+Suppose $\widetilde T$ is a finite-rank analytic approximation on $|k-k_0|\le R$, with
+\[
+ \|\widetilde T\|_{\HS}\le L,\qquad \|T-\widetilde T\|_{\HS}\le\Delta .
+\]
+For common parameters of section 3 take $b=(L+\Delta)d/(R-d)$, for example.
+The inverse identity gives
+$\|W^{-1}-\widetilde W^{-1}\|\le\eta^{-2}(2+2L+\Delta)\Delta=\Delta_W$.
+Cauchy estimates and subtraction of the three factors of each term of $F$ give the trace-norm error through Taylor order $J$,
+\[
+ \|F-\widetilde F_{\le J}\|_1
+ \le \frac{c_*}{1-(s/R)^2}
+ \left[(2L+\Delta)\Delta+L^2\Delta_W+L^2(s/R)^{2J+2}\right].
+\]
+It bounds errors in all integrated intensities simultaneously, including barriers selected from the computed map.
+
+Here is one construction for a periodic slab of height $L_z$.
+Let $U_0$ have orthonormal columns consisting of finitely many Fourier and panel modes.
+Put $C=U_0^*K U_0$ and approximate $A^{-1}U_0$ by columns $U$ in a potentially finer space.
+If $\|K-U_0 C U_0^*\|_{\HS}\le\Delta_K$, $\|U_0-AU\|_{\HS}\le\Delta_A$, then
+\[
+ \widetilde T=H^{1/2}U C U_0^*\chi H^{-1/2},\qquad
+ \Delta=\sqrt{1+M}(1+M)M(\Delta_K+\sup\|C\|\Delta_A)
+\]
+suffice by Lemma 1.
+For each omitted horizontal order $|q|\ge\sqrt2(|k_0|+R)$, the squared kernel error is bounded by
+$2L_z(|k_0|+R)^4 |q|^{-3}$, from the multiplier integral in section 2.
+For retained orders the vertical kernels of $K$ are continuous and piecewise Lipschitz.
+A bound $L_q$ on the Frobenius norm of the derivative gives squared error at most $4h^2 L_z^2 L_q^2$ for panel length at most $h$.
+One takes the horizontal cutoff first and then decreases $h$.
+
+For each static column $u$ with target $u_0$, let $J_p$ retain horizontal orders up to a larger cutoff $p$.
+Then
+\[
+ \|u_0-Au\|\le \|u_0-u-PJ_p\chi u\|+
+ \big(\|\chi u\|^2-\|J_p\chi u\|^2\big)^{1/2}.
+\]
+For aligned cuboids every term uses finite integrations of trigonometric functions, constants and vertical exponentials, including the normal contact term.
+Density and bounded invertibility permit arbitrarily small true residuals by least squares on increasingly fine trial spaces.
+On each fixed trial space the discarded Parseval tail tends uniformly to zero on bounded subsets.
+Thus no norm approximation to the unsmoothed longitudinal projection itself is needed.
+An additional sufficient count test is $\Delta\sup_{\Gamma}\|(I-\widetilde T)^{-1}\|<1$ on a contour $\Gamma$.
+It preserves the winding count along the straight homotopy by the finite Schur reduction of Theorem~\ref{thm:limit}.
+
+\textbf{Scope.}
+The bounds concern fields in a prescribed spectral region, their polarization and their spatial electric energy.
+A barrier estimate alone neither proves exponential decay at every point nor identifies a statistical localization transition.
+Section 6 gives asymptotics without a minimal index threshold.
+Section 7 certifies individual finite indices and explicit shrinkage ranges.
+Its high quality factors use large index and very thin separations within layers.
+Section 8 obtains a high quality factor at index three in a longer stack with very narrow horizontal cuts.
+The two discretizations in sections 9 and 10 have different pole counts.
+Those discrete counts establish no continuum pole for that laterally varying sample.
+
+\section*{References}
+[1] Y. Grynko and J. F\"orstner, \emph{Resolved Anderson localization of light in dense three-dimensional dielectric disorder}, arXiv:2605.25098v2 (2026).
+
+[2] L. Dal Negro and H. Sundar, \emph{Localization Landscapes based on the Green's Matrix of Non-Hermitian Optical Scattering Systems}, arXiv:2610.13413v4 (2026).
+
+[3] Q. Qian, \emph{Vector Polarization-Dependent Localization Landscape Theory for 3D Electromagnetic Waves in Dense Dielectric Media}, Physics Commons PC-1963, solution \#1369 (2026), revised text at commit \texttt{62795797e3da}.
+
+[4] M. Filoche and S. Mayboroda, \emph{Universal mechanism for Anderson and weak localization}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{109} (2012), 14761--14766.
+\end{document}
